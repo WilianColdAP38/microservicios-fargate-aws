@@ -1,0 +1,29 @@
+# Entorno local: DB_ENGINE=sqlite. Cada API monta su propio volumen en /app/data; ninguna ve la base de otra.
+# En AWS la misma imagen corre con DB_ENGINE=dynamodb (lo define la definición de tarea de ECS).
+services:
+  users-api:
+    build: ./users-api
+    ports: ["8000:8000"]
+    environment: [DB_ENGINE=sqlite]
+    volumes: ["users-data:/app/data"]
+  auth-api:
+    build: ./auth-api
+    ports: ["8001:8001"]
+    environment: [DB_ENGINE=sqlite]
+    volumes: ["auth-data:/app/data"]
+  orders-api:
+    build: ./orders-api
+    ports: ["8002:8002"]
+    environment: [DB_ENGINE=sqlite]
+    volumes: ["orders-data:/app/data"]
+  products-api:
+    build: ./products-api
+    ports: ["8003:8003"]
+    environment: [DB_ENGINE=sqlite]
+    volumes: ["products-data:/app/data"]
+# Estos volúmenes viven fuera de los contenedores: si borro o recreo un contenedor, el .db sigue aquí
+volumes:
+  users-data:
+  auth-data:
+  orders-data:
+  products-data:
